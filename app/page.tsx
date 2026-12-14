@@ -4,7 +4,8 @@ import { ProjectCard } from "../components/project-card";
 import { SectionHeading } from "../components/section-heading";
 
 export default function Home() {
-  const featured = projects.filter(project => project.featured).slice(0, 4);
+  const nudge = projects.find(project => project.slug === "nudge-android");
+  const featured = projects.filter(project => project.featured && project !== nudge).slice(0, 4);
   return <>
     <section className="hero">
       <div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> AI engineering · London</p><h1><span>Saroswat Roy</span>{profile.headline}</h1><p className="hero-intro">{profile.statement}</p><div className="button-row"><Link className="button primary" href="/projects">View projects <span aria-hidden="true">↗</span></Link><a className="button secondary" href="/documents/saroswat-roy-resume.pdf" download>Download resume</a><Link className="text-link" href="/contact">Start a conversation</Link></div></div>
@@ -12,7 +13,30 @@ export default function Home() {
       <div className="hero-proof"><div><span>01</span><p>Research translated into usable systems</p></div><div><span>02</span><p>Autonomy bounded by human oversight</p></div><div><span>03</span><p>Engineering grounded in real IT operations</p></div></div>
     </section>
 
-    <section className="section"><SectionHeading eyebrow="Selected work" title="Systems that make intelligence accountable." intro="Evidence-led case studies spanning agentic control, trustworthy language systems and applied AI research." /><div className="projects-grid">{featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div><Link className="section-link" href="/projects">Explore all projects <span aria-hidden="true">→</span></Link></section>
+    <section className="section">
+      <SectionHeading eyebrow="Selected work" title="Systems that make intelligence accountable." intro="Evidence-led case studies spanning agentic control, trustworthy language systems and applied AI research." />
+      <div className="projects-grid">
+        {featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+        {nudge && (
+          <article className="project-card" style={{ gridColumn: "1 / -1" }}>
+            <div className="project-card-body">
+              <p className="eyebrow">{nudge.eyebrow}</p>
+              <h3><Link href={`/projects/${nudge.slug}`}>{nudge.title}</Link></h3>
+              <p>{nudge.proposition} Reminders stay on your device, with no account required.</p>
+              <ul className="tag-list" aria-label="Technologies">
+                {nudge.technologies.map(tag => <li key={tag}>{tag}</li>)}
+              </ul>
+              <div className="button-row">
+                <Link className="button primary" href={`/projects/${nudge.slug}`}>Read the Nudge case study</Link>
+                {nudge.resource && <a className="button secondary" href={nudge.resource.url}>{nudge.resource.label}</a>}
+                <a className="text-link" href={nudge.github}>View source</a>
+              </div>
+            </div>
+          </article>
+        )}
+      </div>
+      <Link className="section-link" href="/projects">Explore all projects <span aria-hidden="true">→</span></Link>
+    </section>
 
     <section className="section split-section"><SectionHeading eyebrow="Core expertise" title="One practice, three layers." intro="Model capability matters. So do the controls around it and the environment it must survive." /><div className="expertise-stack">{skillGroups.slice(0, 3).map((group, index) => <article key={group.title}><span>0{index + 1}</span><div><h3>{group.title}</h3><p>{group.description}</p><ul className="tag-list">{group.skills.slice(0, 6).map(skill => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div></section>
 
