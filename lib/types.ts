@@ -4,7 +4,8 @@ export type ProjectCategory =
   | "NLP"
   | "Research"
   | "Graph ML"
-  | "ML Systems";
+  | "ML Systems"
+  | "Mobile";
 
 export interface Project {
   slug: string;
@@ -24,6 +25,7 @@ export interface Project {
   proof: string;
   outcome: string;
   github: string;
+  resource?: { label: string; url: string };
   image?: string;
   imageAlt?: string;
   media?: Array<{

@@ -41,7 +41,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <p className="eyebrow">{project.eyebrow}</p>
         <h1>{project.title}</h1>
         <p className="lede">{project.proposition}</p>
-        <div className="button-row"><a className="button primary" href={project.github}>View source <span aria-hidden="true">↗</span></a></div>
+        <div className="button-row">
+          <a className="button primary" href={project.github}>View source <span aria-hidden="true">↗</span></a>
+          {project.resource && <a className="button secondary" href={project.resource.url}>{project.resource.label}</a>}
+        </div>
       </div>
       <div className="case-meta">
         <div><span>Focus</span><p>{project.categories.join(" · ")}</p></div>

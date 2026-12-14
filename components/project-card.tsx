@@ -5,7 +5,7 @@ export function ProjectCard({ project, index, headingLevel = 3 }: { project: Pro
   const Title = headingLevel === 2 ? "h2" : "h3";
 
   return <article className="project-card">
-    <div className="project-number">0{index + 1}</div>
+    <div className="project-number">{String(index + 1).padStart(2, "0")}</div>
     {project.image && <img src={project.image} alt={project.imageAlt ?? ""} width={960} height={540} loading="lazy" decoding="async" />}
     <div className="project-card-body">
       <p className="eyebrow">{project.eyebrow}</p>
